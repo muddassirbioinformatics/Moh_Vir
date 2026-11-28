@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MohVir — generate genome metadata and color tables from a viral FASTA file.
+Moh_Vir — generate genome metadata and color tables from a viral FASTA file.
 
 Copyright (C) 2026 Mohammed Muddassir — GNU GPL v3.0 or later.
 See LICENSE and NOTICE.md.

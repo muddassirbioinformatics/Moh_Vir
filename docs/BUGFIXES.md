@@ -3,7 +3,7 @@
 This documents every bug found and fixed while porting ezVIR2 to a local
 Ubuntu 22.04 workstation, kept for reference and because the reasoning is
 useful if you hit something similar on a new system. Filenames below refer
-to MohVir's renamed scripts; the fixes themselves are unchanged from the
+to Moh_Vir's renamed scripts; the fixes themselves are unchanged from the
 original porting work.
 
 ### 1. `python3` used system Python (no Biopython)
@@ -92,10 +92,10 @@ consistency). **Fix:** always create them up front.
 
 ### 17. Hardcoded placeholder tool paths
 The original phase-2 module shipped with literal `/your/path/to/...`
-placeholders. **Fix (MohVir):** every path is now a required CLI argument
+placeholders. **Fix (Moh_Vir):** every path is now a required CLI argument
 or comes from `config.env` — nothing is hardcoded in the scripts themselves.
 
 ### 18. Hardcoded personal email for NCBI Entrez
-NCBI requires a contact email for API rate limiting. **Fix (MohVir):** this
+NCBI requires a contact email for API rate limiting. **Fix (Moh_Vir):** this
 is now a required `-entrez-email` / `ENTREZ_EMAIL` config value, not a
 literal string in the source.

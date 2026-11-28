@@ -1,10 +1,10 @@
-# MohVir
+# Moh_Vir
 
 A human-virus-detection pipeline for paired-end NGS data: host depletion,
 low-complexity/adapter filtering, reference-based viral mapping, de novo
 assembly, and strain-level typing via NCBI.
 
-MohVir is a renamed, Ubuntu-22.04-local port of **ezVIR2** (Zdobnov lab,
+Moh_Vir is a renamed, Ubuntu-22.04-local port of **ezVIR2** (Zdobnov lab,
 University of Geneva) — see [NOTICE.md](NOTICE.md) for upstream credit and
 exactly what changed. If you use this in published work, please cite:
 

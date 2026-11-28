@@ -1,5 +1,5 @@
 """
-MohVir phase-2 strain typing module.
+Moh_Vir phase-2 strain typing module.
 
 Copyright (C) 2026 Mohammed Muddassir
 Adapted from ezVIR2 (https://gitlab.com/ezlab/ezvir2), originally
@@ -26,7 +26,7 @@ from Bio import Entrez
 
 
 def get_args():
-    parser = argparse.ArgumentParser(description="MohVir phase-2 strain typing.")
+    parser = argparse.ArgumentParser(description="Moh_Vir phase-2 strain typing.")
     parser.add_argument("-in", dest="ezIn", type=str, required=True,
                          help="phase-1 *_ALL-RESULTS.mohvir file")
     parser.add_argument("-cluster", dest="cdhit", type=str, required=True,

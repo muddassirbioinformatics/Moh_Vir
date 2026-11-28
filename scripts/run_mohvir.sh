@@ -1,6 +1,6 @@
 #!/bin/bash
 # ═══════════════════════════════════════════════════════════════
-#  MohVir Pipeline — Bash runner
+#  Moh_Vir Pipeline — Bash runner
 #  Human-virus detection from paired-end NGS reads.
 #  Runs each step individually with screen output and timing.
 #
@@ -155,7 +155,7 @@ fi
 
 echo ""
 echo -e "${CYAN}╔══════════════════════════════════════════════════════╗${NC}"
-echo -e "${CYAN}║           MohVir Pipeline                            ║${NC}"
+echo -e "${CYAN}║           Moh_Vir Pipeline                           ║${NC}"
 echo -e "${CYAN}║  $(date '+%Y-%m-%d %H:%M:%S')                        ║${NC}"
 echo -e "${CYAN}╚══════════════════════════════════════════════════════╝${NC}"
 echo "  Input:   $INPUT_DIR"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ═══════════════════════════════════════════════════════════════
-#  MohVir — database setup
+#  Moh_Vir — database setup
 #  Copyright (C) 2026 Mohammed Muddassir — GNU GPL v3.0 or later.
 #  See LICENSE and NOTICE.md.
 #
@@ -40,7 +40,7 @@ mkdir -p "$DB_DIR" "$SW_DIR" "$WORK_DIR"
 CPU="${MOHVIR_CPU:-4}"
 
 echo "════════════════════════════════════════════════════════"
-echo " MohVir database setup"
+echo " Moh_Vir database setup"
 echo " Data directory: $MOHVIR_DATA_DIR"
 echo "════════════════════════════════════════════════════════"
 

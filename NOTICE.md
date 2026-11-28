@@ -1,6 +1,6 @@
 # Notice
 
-MohVir is adapted from **ezVIR2**, the human-virus-screening pipeline
+Moh_Vir is adapted from **ezVIR2**, the human-virus-screening pipeline
 originally written by Tom J. Petty & Francisco Brito (Zdobnov lab, CEGG,
 University of Geneva).
 
@@ -10,13 +10,13 @@ University of Geneva).
   representation of bioinformatics analysis", *J Clin Microbiol*, 2015.
   DOI: [10.1128/JCM.01389-14](https://dx.doi.org/10.1128%2FJCM.01389-14)
 
-If you use MohVir in published work, please cite the paper above in addition
+If you use Moh_Vir in published work, please cite the paper above in addition
 to this repository, since the core detection method and original pipeline
 design originate there.
 
 ## License
 
-MohVir is licensed under the **GNU GPL v3.0 or later** — see
+Moh_Vir is licensed under the **GNU GPL v3.0 or later** — see
 [LICENSE](LICENSE).
 
 **Why GPL and not MIT:** the upstream GitLab mirror's repo-root
@@ -35,7 +35,7 @@ GNU General Public License
 This isn't a one-off leftover comment — the same GPL declaration (with an
 earlier copyright year/author line) appears in an older shipped version of
 the same script too. Since that's the more specific and directly-stated
-license from the file's actual authors, MohVir treats this code as GPL and
+license from the file's actual authors, Moh_Vir treats this code as GPL and
 licenses the whole project under GPL-3.0-or-later to stay compliant, rather
 than assuming the newer repo-root MIT file supersedes it. This is an
 engineering judgment call, not legal advice — if you need a definitive
@@ -43,7 +43,7 @@ answer, confirm directly with the Zdobnov lab.
 
 ## What changed from upstream ezVIR2
 
-MohVir is a renamed, re-parameterized port adapted for a local Ubuntu 22.04
+Moh_Vir is a renamed, re-parameterized port adapted for a local Ubuntu 22.04
 workstation instead of an LSF cluster. See [docs/BUGFIXES.md](docs/BUGFIXES.md)
 for the full list of fixes applied on top of the original logic. In summary:
 

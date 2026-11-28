@@ -1,5 +1,5 @@
 #!/usr/bin/Rscript
-# MohVir — per-strain coverage depth histogram PDFs.
+# Moh_Vir — per-strain coverage depth histogram PDFs.
 #
 # Copyright (C) 2026 Mohammed Muddassir
 # Adapted from ezVIR2 (https://gitlab.com/ezlab/ezvir2), originally

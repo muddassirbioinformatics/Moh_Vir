@@ -6,7 +6,7 @@
 #
 # This file is part of ezVIR.2
 #
-# MohVir modifications, Copyright (C) 2026 Mohammed Muddassir:
+# Moh_Vir modifications, Copyright (C) 2026 Mohammed Muddassir:
 #   - renamed output extension .ezv -> .mohvir (functionality unchanged)
 # Licensed under the GNU General Public License v3.0 or later, same as the
 # original. See LICENSE and NOTICE.md.
