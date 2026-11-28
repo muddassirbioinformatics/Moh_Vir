@@ -45,25 +45,68 @@ answer, confirm directly with the Zdobnov lab.
 
 Moh_Vir is a renamed, re-parameterized port adapted for a local Ubuntu 22.04
 workstation instead of an LSF cluster. See [docs/BUGFIXES.md](docs/BUGFIXES.md)
-for the full list of fixes applied on top of the original logic. In summary:
+for the full list of fixes applied on top of the original logic.
 
-- `bsub`/LSF job submission replaced with local bash execution
-- Trimmomatic replaced with `fastp`
-- All hardcoded machine paths and a hardcoded personal email moved into
-  `config.env` / CLI arguments
-- `samtools`, `ggplot2`, `gridExtra`, and `optparse` calls updated for
-  current tool/library versions (the originals predate several breaking
-  API changes)
-- Several correctness fixes (strain-level reporting, accession-version
-  matching, empty-input handling — see docs/BUGFIXES.md)
-- Output file extension renamed `.ezv` -> `.mohvir` (cosmetic only, no
-  functional change)
-- Added `scripts/setup_databases.sh` to auto-download/build the large
-  reference databases (hg38, UniVec, viral RefSeq) instead of requiring
-  manual setup
-- `data/genome_metadata.mohvir`, `data/colors.mohvir`, and
-  `data/viral_clusters.clstr` are the **original ezVIR2 metadata files**,
-  carried over unchanged (renamed only) for faithful reproduction of
-  historical results. `scripts/build_genome_metadata.py` is a fallback that
-  regenerates equivalent files from a fresh viral FASTA if you don't have
-  the originals.
+### Genuinely different (Moh_Vir's own contribution)
+
+**Infrastructure port:**
+- `bsub`/LSF cluster job submission replaced with local bash execution —
+  the original required an HPC scheduler; this runs on one workstation
+- Trimmomatic replaced with `fastp` for trimming
+- All hardcoded machine paths and a hardcoded personal email moved into a
+  single `config.env` (previously required hand-editing paths inside
+  multiple scripts)
+
+**Real bugs fixed (full detail in [docs/BUGFIXES.md](docs/BUGFIXES.md)):**
+- `samtools sort` syntax that crashes on samtools >=1.9
+- `ggplot2`/`gridExtra` calls using APIs removed in current versions
+  (`grid.table()` no longer exists; replaced with `tableGrob()` +
+  `grid.draw()`)
+- A missing `library('grid')` that silently broke plotting
+- `optparse` crashing on an invalid multi-character short flag (`-num`)
+- The BEDGraph-to-per-base expansion was a naive per-base while-loop
+  (hours on large genomes); vectorized to run in seconds
+- Accession-version mismatches (e.g. `NC_003977.2` vs `.1` in the
+  metadata) silently failing to match; fixed via version-stripping
+- Phase-2 crashing on empty inputs instead of skipping gracefully
+- Phase-2 using the wrong (pre-filtered) FASTQ file as input
+- Multiple detected strains collapsing into a single report row instead
+  of being reported separately
+
+**New tooling that didn't exist in ezVIR2 at all:**
+- `scripts/setup_databases.sh` — fully automated download + SNAP-index
+  build for hg38, UniVec, and NCBI RefSeq viral genomes (previously
+  100% manual)
+- `scripts/build_genome_metadata.py` — fallback generator for the
+  metadata/color tables if someone doesn't have the original curated
+  database files
+- `config.env` / `config.example.env` — centralized configuration
+- The documentation itself (README, this file, SETUP, BUGFIXES) — the
+  original shipped as bare scripts with placeholder paths and no setup
+  guide
+
+**Cosmetic:** output file extension renamed `.ezv` -> `.mohvir`; scripts
+and directories reorganized into `scripts/`, `docs/`, `data/`.
+
+### Unchanged — this is ezVIR2's, not Moh_Vir's
+
+The actual detection *method* is untouched: quality-trim -> deplete
+human reads -> filter low-complexity/vector -> map to viral reference ->
+compute coverage/depth -> report -> assemble -> strain-type via NCBI
+cluster lookup. The core R statistics/plotting logic, the report column
+format, and the phase-2 CD-HIT strain-matching approach are the original
+design — this is the part tied to the Cordey et al. citation above, and
+is **not** a Moh_Vir contribution.
+
+`data/genome_metadata.mohvir`, `data/colors.mohvir`, and
+`data/viral_clusters.clstr` are the **original ezVIR2 metadata files**,
+carried over unchanged (renamed only) for faithful reproduction of
+historical results. `scripts/build_genome_metadata.py` is a fallback
+that regenerates equivalent files from a fresh viral FASTA if you don't
+have the originals.
+
+**In short:** Moh_Vir didn't invent virus detection from NGS reads — it
+takes a cluster-only, partly-broken-on-modern-tools research pipeline
+and makes it runnable, fast, and reproducible on a single workstation.
+That's a real contribution on its own; it is not the same thing as
+inventing the underlying method.
