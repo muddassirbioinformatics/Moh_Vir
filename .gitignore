@@ -15,6 +15,7 @@ downloads/
 
 # Large reference databases — built locally via scripts/setup_databases.sh
 databases/
+mohvir_software/
 *.fna
 *.fa
 *.fasta

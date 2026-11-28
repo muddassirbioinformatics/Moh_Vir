@@ -1,10 +1,10 @@
 # Bug-fix history
 
 This documents every bug found and fixed while porting ezVIR2 to a local
-Ubuntu 22.04 workstation, kept for reference and because the reasoning is
-useful if you hit something similar on a new system. Filenames below refer
-to Moh_Vir's renamed scripts; the fixes themselves are unchanged from the
-original porting work.
+Ubuntu 22.04 workstation and afterward, kept for reference and because the
+reasoning is useful if you hit something similar on a new system. Filenames
+below refer to Moh_Vir's renamed scripts. Items 1-18 date from the original
+port; later items were found during subsequent review.
 
 ### 1. `python3` used system Python (no Biopython)
 `phase2_module.py` needs Biopython for NCBI Entrez queries. Running it with
