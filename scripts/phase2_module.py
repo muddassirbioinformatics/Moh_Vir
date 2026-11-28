@@ -180,6 +180,7 @@ def main():
 
     combined_bga = "%s.mv2.bga" % output_dir
 
+    os.makedirs(report_dir, exist_ok=True)
     report_script_q = shlex.quote(args.report_script)
     colors_q = shlex.quote(args.colors)
     genome_db_q = shlex.quote(args.genome_db)
