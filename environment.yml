@@ -1,0 +1,30 @@
+name: mohvir_env
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - python=3.9
+  - fastp
+  - tagdust
+  - samtools>=1.23
+  - bedtools
+  - megahit
+  - snap-aligner=2.0.5
+  - cd-hit
+  - r-base
+  - r-optparse
+  - r-plyr
+  - r-teachingdemos
+  - r-ggplot2
+  - r-gridextra
+  - r-gtable
+  - r-zoo
+  - r-sp
+  - r-maptools
+  - pip
+  - pip:
+      - biopython
+
+# metaSPAdes needs its own environment due to Python version conflicts
+# with the tools above. Create it separately:
+#   conda create -n mohvir_spades_env -c bioconda python=3.8 spades

@@ -1,0 +1,27 @@
+# Local config — never commit real paths/email
+config.env
+
+# Raw/working data — never commit sequencing data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.sam
+*.bai
+mohvir_rawdata/
+mohvir_results/
+downloads/
+
+# Large reference databases — built locally via scripts/setup_databases.sh
+databases/
+*.fna
+*.fa
+*.fasta
+!data/**/*.fasta
+
+# OS / editor noise
+.DS_Store
+*.swp
+__pycache__/
+*.pyc
