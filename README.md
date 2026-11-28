@@ -55,26 +55,42 @@ Results land in `$MOHVIR_RESULTS_DIR/run_NN/`:
 ```
 phase-1/reports/SAMPLE_ALL-RESULTS.mohvir    all viruses above threshold
 phase-1/reports/SAMPLE_BEST-GENOMES.mohvir   one row per virus family
-phase-1/reports/SAMPLE.pdf                   scatter plot + summary table
+phase-1/reports/SAMPLE.p1-plot.pdf           scatter plot + summary table
 assembly/megahit/SAMPLE/final.contigs.fa
 assembly/metaspades/SAMPLE/scaffolds.fasta
-phase-2/SAMPLE_ALL-RESULTS.mohvir            per-strain coverage stats
-phase-2/SAMPLE.pdf                           strain comparison table
+phase-2/reports/SAMPLE_ALL-RESULTS.mohvir    per-strain coverage stats
+phase-2/reports/SAMPLE.p1-plot.pdf           strain comparison table
 phase-2/histograms/ACCESSION.pdf             per-base coverage, one per strain
 ```
 
 ### Column reference (`*.mohvir` result files, CSV)
+
+**`*_ALL-RESULTS.mohvir`** — all viruses above the coverage threshold:
 
 | Column | Meaning |
 |---|---|
 | `ID` | Accession (e.g. `NC_003977.2`) |
 | `GN` | Full genome name |
 | `LN` | Short group label |
-| `PC` | % genome coverage |
-| `DC` | Average depth |
-| `TMR` | Total mapped reads |
-| `TNT` | Total covered bases |
 | `GL` | Genome length (bp) |
+| `PC` | % genome coverage |
+| `TNT` | Total covered bases |
+| `DC` | Average depth |
+| `DCN` | Internal plot dot color (hex) — not meaningful for analysis |
+
+**`*_BEST-GENOMES.mohvir`** — one row per virus family/strain:
+
+| Column | Meaning |
+|---|---|
+| `ID` | Accession |
+| `GN` | Full genome name |
+| `LN` | Short group label |
+| `DC` | Average depth |
+| `DCN` | Internal plot dot color (hex) |
+
+Note: the summary table in `SAMPLE.pdf` additionally shows `TMR` (total
+mapped reads), which is computed for the plot but not written to either
+CSV file.
 
 ### Interpreting phase-2 strain results
 

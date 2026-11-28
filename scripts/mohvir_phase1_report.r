@@ -387,7 +387,10 @@ if (!is.null(opt$blacklist)) {
 }
 
 #if y-axis cut was used, add 'Y' to filename
-if (!is.null(opt$ymax)) {
+# (opt$ymax defaults to 0, not NULL, so this must match the truthy check
+#  at the actual y-axis-override site below, not an is.null() check, or
+#  the suffix gets appended on every run even when -y was never passed)
+if (opt$ymax) {
     filename = paste(filename, "ymax", opt$ymax, sep = ".")
 }
 

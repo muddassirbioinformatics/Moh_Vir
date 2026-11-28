@@ -99,3 +99,25 @@ or comes from `config.env` — nothing is hardcoded in the scripts themselves.
 NCBI requires a contact email for API rate limiting. **Fix (Moh_Vir):** this
 is now a required `-entrez-email` / `ENTREZ_EMAIL` config value, not a
 literal string in the source.
+
+### 19. Phase-2 report crashed on missing output directory
+`phase2_module.py` wrote its R report into `<outName>/reports/<sample>`,
+but only `<outName>/histograms/` was ever created
+(`os.makedirs(histogram_dir, ...)`) — the `reports/` directory never was,
+and `run_mohvir.sh`'s `mkdir -p` list for phase-2 only covers
+`phase-2/`, `phase-2/log/`, and `phase-2/histograms/`. Any sample where
+phase-2 actually found a matching strain cluster would crash in
+`mohvir_phase1_report.r`'s `pdf()`/`write.table()` calls with "No such
+file or directory". **Fix:** added `os.makedirs(report_dir, exist_ok=True)`
+in `phase2_module.py`, mirroring the existing `histogram_dir` call.
+
+### 20. Report PDF filename always carried a spurious `.ymax.0` suffix
+`mohvir_phase1_report.r`'s `-y`/`--ymax` option defaults to `0`, not
+`NULL`, but the filename-suffix logic checked `!is.null(opt$ymax)` —
+which is always true since the default is `0`, not `NULL` — so every
+run appended `.ymax.0` to the output PDF name regardless of whether `-y`
+was passed (neither caller ever passes it). The actual y-axis-override
+logic a few lines later correctly uses a truthy check (`if (opt$ymax)`)
+instead. **Fix:** changed the filename condition to match
+(`if (opt$ymax)`), so the suffix is only added when `-y` is actually
+supplied with a non-zero value.
